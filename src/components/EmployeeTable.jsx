@@ -12,7 +12,7 @@ const formatCurrency = (amount) => {
 // The component now accepts both onEdit and onDelete handlers
 function EmployeeTable({ employees, onEdit, onDelete }) {
   // Define table headers in an array for easy management
-  const headers = ["Name", "Role", "Department", "Salary"];
+  const headers = ["Name", "Position", "Department", "Salary"];
 
   return (
     <div className="bg-white border border-gray-200 shadow-sm">
@@ -45,7 +45,7 @@ function EmployeeTable({ employees, onEdit, onDelete }) {
                     <div className="text-sm font-medium text-gray-900">{emp.name}</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-700">{emp.role}</div>
+                    <div className="text-sm text-gray-700">{emp.position}</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm text-gray-700">{emp.department}</div>

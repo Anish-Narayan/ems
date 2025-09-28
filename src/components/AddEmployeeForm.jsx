@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 // An array to define the form fields. This makes the form easily scalable.
 const formFields = [
   { name: "name", label: "Full Name", type: "text", placeholder: "e.g., Jane Doe" },
-  { name: "role", label: "Role", type: "text", placeholder: "e.g., Software Engineer" },
+  { name: "position", label: "Position", type: "text", placeholder: "e.g., Software Engineer" },
   { name: "department", label: "Department", type: "text", placeholder: "e.g., Technology" },
   { name: "salary", label: "Salary", type: "number", placeholder: "e.g., 90000" },
 ];
@@ -16,7 +16,7 @@ const formFields = [
  */
 function AddEmployeeForm({ onSave, initialData }) {
   const [formState, setFormState] = useState(
-    initialData || { name: "", role: "", department: "", salary: "" }
+    initialData || { name: "", position: "", department: "", salary: "" }
   );
 
   // This effect synchronizes the form state when the user edits a different employee.
@@ -26,7 +26,7 @@ function AddEmployeeForm({ onSave, initialData }) {
       setFormState(initialData);
     } else {
       // If we are adding a new employee, reset the form
-      setFormState({ name: "", role: "", department: "", salary: "" });
+      setFormState({ name: "", position: "", department: "", salary: "" });
     }
   }, [initialData]);
 
@@ -43,7 +43,7 @@ function AddEmployeeForm({ onSave, initialData }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     // Simple validation
-    if (!formState.name || !formState.role || !formState.department) {
+    if (!formState.name || !formState.position || !formState.department) {
       alert("Please fill out all required fields.");
       return;
     }
@@ -75,8 +75,7 @@ function AddEmployeeForm({ onSave, initialData }) {
               onChange={handleChange}
               min={field.type === "number" ? "0" : undefined}
               required
-              className="mt-1 block w-full border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-              // No 'rounded' class for sharp edges
+              className="mt-1 block w-full px-2 py-2 border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
             />
           </div>
         ))}

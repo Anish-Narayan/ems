@@ -1,13 +1,15 @@
 import React from "react";
-import { Link, useLocation } from "react-router-dom";
-// Using outline icons from Heroicons for a clean, light look
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { signOut } from "firebase/auth";
+import { auth } from "../../firebase";
+
 import {
   ChartPieIcon,
   UsersIcon,
   UserCircleIcon,
+  ArrowLeftOnRectangleIcon, // Icon for Logout
 } from "@heroicons/react/24/outline";
 
-// Define navigation links in an array for easy management and scalability
 const navigationLinks = [
   { name: "Dashboard", to: "/dashboard", icon: ChartPieIcon },
   { name: "Employees", to: "/employees", icon: UsersIcon },
@@ -16,6 +18,16 @@ const navigationLinks = [
 
 function Sidebar() {
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+      navigate("/login"); // Redirect to login page after sign out
+    } catch (error) {
+      console.error("Error signing out: ", error);
+    }
+  };
 
   const baseLinkClasses =
     "flex items-center w-full px-3 py-2 text-sm font-medium transition-colors duration-150";
@@ -24,7 +36,6 @@ function Sidebar() {
     "text-gray-600 hover:bg-gray-100 hover:text-gray-900";
 
   return (
-    // The main container for the sidebar
     <aside className="w-64 flex-shrink-0 bg-white border-r border-gray-200">
       <div className="h-full flex flex-col">
         {/* Sidebar Header/Logo */}
@@ -35,26 +46,38 @@ function Sidebar() {
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex-grow p-4 space-y-2">
-          {navigationLinks.map((link) => {
-            // Determine if the current link is active
-            const isActive = location.pathname.startsWith(link.to);
-            const Icon = link.icon;
-            
-            return (
-              <Link
-                key={link.name}
-                to={link.to}
-                className={`${baseLinkClasses} ${
-                  isActive ? activeLinkClasses : inactiveLinkClasses
-                }`}
-              >
-                <Icon className="h-6 w-6 mr-3" aria-hidden="true" />
-                <span>{link.name}</span>
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="flex flex-col flex-grow">
+          <nav className="flex-grow p-4 space-y-2">
+            {navigationLinks.map((link) => {
+              const isActive = location.pathname.startsWith(link.to);
+              const Icon = link.icon;
+              
+              return (
+                <Link
+                  key={link.name}
+                  to={link.to}
+                  className={`${baseLinkClasses} ${
+                    isActive ? activeLinkClasses : inactiveLinkClasses
+                  }`}
+                >
+                  <Icon className="h-6 w-6 mr-3" aria-hidden="true" />
+                  <span>{link.name}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Logout Button at the bottom */}
+          <div className="p-4 mt-auto">
+            <button
+              onClick={handleSignOut}
+              className={`${baseLinkClasses} ${inactiveLinkClasses}`}
+            >
+              <ArrowLeftOnRectangleIcon className="h-6 w-6 mr-3" aria-hidden="true" />
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
       </div>
     </aside>
   );

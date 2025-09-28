@@ -30,7 +30,7 @@ function EmployeeList({ employees, setEmployees }) {
   const filteredEmployees = employees.filter(
     (emp) =>
       emp.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      emp.role.toLowerCase().includes(searchTerm.toLowerCase())
+      emp.position.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (

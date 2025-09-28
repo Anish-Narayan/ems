@@ -30,7 +30,7 @@ function EmployeeCard({ employee, onEdit, onDelete }) {
           </div>
           <div className="ml-4">
             <h3 className="text-lg font-bold text-gray-900">{employee.name}</h3>
-            <p className="text-sm text-blue-600 font-medium">{employee.role}</p>
+            <p className="text-sm text-blue-600 font-medium">{employee.position}</p>
           </div>
         </div>
 
