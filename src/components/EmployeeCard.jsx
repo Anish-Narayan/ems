@@ -43,7 +43,7 @@ function EmployeeCard({ employee, onEdit, onDelete }) {
           <div className="flex justify-between">
             <span className="text-gray-500">Salary</span>
             <span className="font-medium text-gray-800">
-              {formatCurrency(employee.salary)}
+              {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(employee.salary)}
             </span>
           </div>
         </div>

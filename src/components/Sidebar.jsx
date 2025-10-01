@@ -1,3 +1,5 @@
+// src/components/Sidebar.js
+
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
@@ -6,13 +8,16 @@ import { auth } from "../../firebase";
 import {
   ChartPieIcon,
   UsersIcon,
+  CalendarDaysIcon, // 1. Import the icon for Attendance
   UserCircleIcon,
   ArrowLeftOnRectangleIcon, // Icon for Logout
 } from "@heroicons/react/24/outline";
 
+// 2. Add the new link to the navigation array
 const navigationLinks = [
   { name: "Dashboard", to: "/dashboard", icon: ChartPieIcon },
   { name: "Employees", to: "/employees", icon: UsersIcon },
+  { name: "Attendance", to: "/attendance", icon: CalendarDaysIcon },
   { name: "Profile", to: "/profile", icon: UserCircleIcon },
 ];
 
@@ -30,7 +35,7 @@ function Sidebar() {
   };
 
   const baseLinkClasses =
-    "flex items-center w-full px-3 py-2 text-sm font-medium transition-colors duration-150";
+    "flex items-center w-full px-3 py-2 text-sm font-medium transition-colors duration-150 rounded-md";
   const activeLinkClasses = "bg-blue-50 text-blue-600";
   const inactiveLinkClasses =
     "text-gray-600 hover:bg-gray-100 hover:text-gray-900";

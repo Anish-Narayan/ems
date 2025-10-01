@@ -1,21 +1,22 @@
+// src/components/EmployeeTable.js
 import React from "react";
+import { Link } from "react-router-dom";
+import { PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 
-// Consistent currency formatting helper
-const formatCurrency = (amount) => {
-  return new Intl.NumberFormat("en-US", {
+// Currency formatter (INR, no decimals)
+const formatCurrency = (value) => {
+  return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "USD",
+    currency: "INR",
     maximumFractionDigits: 0,
-  }).format(amount);
+  }).format(value);
 };
 
-// The component now accepts both onEdit and onDelete handlers
 function EmployeeTable({ employees, onEdit, onDelete }) {
-  // Define table headers in an array for easy management
-  const headers = ["Name", "Position", "Department", "Salary"];
+  const headers = ["Name", "Department", "Title", "Salary"];
 
   return (
-    <div className="bg-white border border-gray-200 shadow-sm">
+    <div className="bg-white border border-gray-200 shadow-sm rounded-lg overflow-hidden">
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-200">
           {/* Table Header */}
@@ -35,44 +36,55 @@ function EmployeeTable({ employees, onEdit, onDelete }) {
               </th>
             </tr>
           </thead>
-          
+
           {/* Table Body */}
           <tbody className="bg-white divide-y divide-gray-200">
             {employees.length > 0 ? (
               employees.map((emp) => (
                 <tr key={emp.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm font-medium text-gray-900">{emp.name}</div>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                    <Link
+                      to={`/employees/${emp.id}`}
+                      className="text-blue-600 hover:text-blue-800 hover:underline"
+                    >
+                      {emp.name}
+                    </Link>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-700">{emp.position}</div>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                    {emp.department}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-700">{emp.department}</div>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                    {emp.title || emp.position}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-700">{formatCurrency(emp.salary)}</div>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                    {formatCurrency(emp.salary)}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-4">
                     <button
                       onClick={() => onEdit(emp)}
-                      className="text-blue-600 hover:text-blue-800 transition-colors"
+                      className="text-indigo-600 hover:text-indigo-900 transition-colors"
+                      aria-label="Edit"
+                      title="Edit"
                     >
-                      Edit
+                      <PencilIcon className="h-5 w-5 inline" />
                     </button>
                     <button
                       onClick={() => onDelete(emp.id)}
-                      className="text-red-600 hover:text-red-800 transition-colors"
+                      className="text-red-600 hover:text-red-900 transition-colors"
+                      aria-label="Delete"
+                      title="Delete"
                     >
-                      Delete
+                      <TrashIcon className="h-5 w-5 inline" />
                     </button>
                   </td>
                 </tr>
               ))
             ) : (
-              // Empty State Row
               <tr>
-                <td colSpan={headers.length + 1} className="text-center py-12 px-6">
+                <td
+                  colSpan={headers.length + 1}
+                  className="text-center py-12 px-6"
+                >
                   <h3 className="text-lg font-medium text-gray-800">
                     No Employees Found
                   </h3>

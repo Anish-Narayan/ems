@@ -46,12 +46,18 @@ function StatsDashboard({ employees }) {
     },
     {
       name: "Average Salary",
-      value: formatCurrency(avgSalary),
+value: new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+}).format(avgSalary),
       icon: BanknotesIcon,
     },
     {
       name: "Highest Salary",
-      value: formatCurrency(highestSalary),
+      value: new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+      }).format(highestSalary),
       icon: ArrowUpCircleIcon,
     },
     {
